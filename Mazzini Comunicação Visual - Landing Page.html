@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mazzini Comunicação Visual | Fachadas, Letreiros e Gráfica em Barra Velha - SC</title>
+  <meta name="description" content="Destaque a fachada e a identidade visual da sua empresa em Barra Velha e Litoral Norte de SC. Fachadas em ACM, letreiros, adesivos, banners e papelaria." />
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Configuração Customizada Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#0F172A',     // Azul-petróleo escuro / Grafite
+              cyan: '#0284C7',     // Cyan / Azul vibrante
+              orange: '#F97316',   // Laranja / Âmbar
+              light: '#F8FAFC',    // Fundo claro
+              whatsapp: '#16A34A', // Verde WhatsApp
+              whatsappHover: '#15803D',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 40px -10px rgba(15, 23, 42, 0.08)',
+            'glow-cyan': '0 0 25px rgba(2, 132, 199, 0.35)',
+            'glow-green': '0 10px 25px -5px rgba(22, 163, 74, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Ajustes finos de tipografia e animações */
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Padrão sutil de grade técnica no hero */
+    .bg-tech-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Animação suave de pulso para o botão flutuante do WhatsApp */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.3); opacity: 0; }
+      100% { transform: scale(1.3); opacity: 0; }
+    }
+    .whatsapp-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #16A34A;
+      z-index: -1;
+      animation: pulse-ring 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    /* Transição suave para Accordion */
+    .accordion-content {
+      transition: max-height 0.3s ease-out, opacity 0.25s ease-out, padding 0.3s ease;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    .accordion-item.active .accordion-content {
+      max-height: 260px;
+      opacity: 1;
+    }
+    .accordion-item.active .accordion-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-brand-light text-slate-800 antialiased selection:bg-brand-cyan selection:text-white">
+
+  <!-- =====================================================================
+       1. HEADER (CABEÇALHO FIXO)
+       ===================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-brand-dark/95 backdrop-blur-md border-b border-slate-800/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo Tipográfica + Ícone Geométrico CMYK -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative w-10 h-10 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center shadow-inner overflow-hidden group-hover:border-brand-cyan/60 transition-colors">
+            <!-- Ícone Geométrico representando camadas CMYK e precisão gráfica -->
+            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="6" width="14" height="14" rx="3" fill="#0284C7" fill-opacity="0.9"/>
+              <rect x="14" y="12" width="14" height="14" rx="3" fill="#F97316" fill-opacity="0.9"/>
+              <path d="M14 12H18V20H14V12Z" fill="#FFFFFF" fill-opacity="0.85"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-heading font-extrabold text-xl tracking-tight text-white leading-none">
+              MAZZINI
+            </span>
+            <span class="text-[11px] font-medium uppercase tracking-[0.18em] text-brand-cyan mt-1">
+              Comunicação Visual
+            </span>
+          </div>
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#solucoes" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Soluções</a>
+          <a href="#portfolio" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Portfólio</a>
+          <a href="#diferenciais" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Diferenciais</a>
+          <a href="#como-funciona" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Como Funciona</a>
+        </nav>
+
+        <!-- CTA Header + Botão Mobile -->
+        <div class="flex items-center gap-3">
+          <a href="https://wa.me/5547996555578?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Mazzini%20Comunica%C3%A7%C3%A3o%20Visual%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." 
+             target="_blank" 
+             rel="noopener noreferrer"
+             class="hidden sm:inline-flex items-center gap-2 bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-md hover:shadow-glow-green transition-all duration-200 transform hover:-translate-y-0.5">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Pedir Orçamento no WhatsApp</span>
+          </a>
+
+          <!-- Botão Menu Mobile -->
+          <button id="mobile-menu-btn" aria-label="Abrir Menu" class="md:hidden p-2.5 rounded-xl bg-slate-800/80 text-slate-200 hover:text-white hover:bg-slate-700 transition-colors">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-brand-dark border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
+      <a href="#solucoes" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-white">Soluções</a>
+      <a href="#portfolio" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-white">Portfólio</a>
+      <a href="#diferenciais" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-white">Diferenciais</a>
+      <a href="#como-funciona" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-white">Como Funciona</a>
+      <div class="pt-2">
+        <a href="https://wa.me/5547996555578?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Mazzini%20Comunica%C3%A7%C3%A3o%20Visual%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="flex items-center justify-center gap-2 w-full bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-semibold text-base px-5 py-3.5 rounded-xl shadow-lg">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          <span>Pedir Orçamento no WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SECTION (PRIMEIRA DOBRA)
+       ===================================================================== -->
+  <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-brand-dark bg-tech-grid overflow-hidden">
+    <!-- Efeitos de luz ambiente (Cyan e Laranja) -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-brand-cyan/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-[28rem] h-[28rem] bg-brand-orange/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Coluna de Conteúdo (Esquerda) -->
+        <div class="lg:col-span-7 text-left space-y-6">
+          <!-- Badge de Atuação -->
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/90 border border-slate-700/80 text-slate-200 text-xs sm:text-sm font-medium shadow-sm">
+            <span class="text-brand-orange">📍</span>
+            <span>Atendimento em Barra Velha e Região • Projetos Sob Medida</span>
+          </div>
+
+          <!-- Headline Principal -->
+          <h1 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-[46px] text-white leading-[1.15] tracking-tight">
+            Destaque a Fachada e a Identidade Visual da sua Empresa com 
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-sky-400 to-brand-orange">
+              Acabamento Profissional.
+            </span>
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            Letreiros, fachadas em ACM, adesivos, banners, papelaria e materiais gráficos completos para atrair mais clientes e fortalecer sua marca.
+          </p>
+
+          <!-- Botões CTA -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <a href="https://wa.me/5547996555578?text=Ol%C3%A1%2C%20Mazzini!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20comunica%C3%A7%C3%A3o%20visual%20da%20minha%20empresa." 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-3 bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-bold text-base sm:text-lg px-7 py-4 rounded-xl shadow-glow-green transition-all duration-200 transform hover:-translate-y-0.5">
+              <i data-lucide="message-circle" class="w-6 h-6"></i>
+              <span>Solicitar Orçamento pelo WhatsApp</span>
+            </a>
+
+            <a href="#solucoes" 
+               class="inline-flex items-center justify-center gap-2 bg-slate-800/80 hover:bg-slate-800 text-white border border-slate-700 hover:border-brand-cyan font-semibold text-base px-6 py-4 rounded-xl transition-all duration-200">
+              <span>Ver Soluções</span>
+              <i data-lucide="arrow-down-right" class="w-5 h-5 text-brand-cyan"></i>
+            </a>
+          </div>
+
+          <!-- Prova Rápida / Indicadores Técnicos -->
+          <div class="pt-4 grid grid-cols-3 gap-4 border-t border-slate-800/90 max-w-xl">
+            <div>
+              <p class="font-heading font-bold text-white text-lg sm:text-xl">Alta Definição</p>
+              <p class="text-xs text-slate-400">Impressão & Recorte Digital</p>
+            </div>
+            <div>
+              <p class="font-heading font-bold text-white text-lg sm:text-xl">Padrão Litoral</p>
+              <p class="text-xs text-slate-400">Resistente à maresia e sol</p>
+            </div>
+            <div>
+              <p class="font-heading font-bold text-white text-lg sm:text-xl">Sob Medida</p>
+              <p class="text-xs text-slate-400">Da arte à entrega final</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Visual (Direita): Fachada Comercial Iluminada de Alto Padrão -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-2xl overflow-hidden border border-slate-700/80 shadow-2xl bg-slate-900 group">
+            <!-- Imagem de Fachada Moderna Iluminada -->
+            <img 
+              src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=85" 
+              onerror="this.onerror=null;this.src='https://placehold.co/800x900/0F172A/0284C7?text=Fachada+Comercial+ACM+%26+Letreiro+LED';"
+              alt="Fachada comercial moderna com letreiro iluminado e acabamento profissional" 
+              class="w-full h-[380px] sm:h-[460px] object-cover object-center group-hover:scale-105 transition-transform duration-700"
+            />
+            <!-- Gradiente de acabamento -->
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/20 to-transparent"></div>
+
+            <!-- Card Flutuante de Detalhe Técnico sobre a Foto -->
+            <div class="absolute bottom-4 left-4 right-4 bg-brand-dark/90 backdrop-blur-md border border-slate-700/80 rounded-xl p-4 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-brand-cyan/20 border border-brand-cyan/40 flex items-center justify-center text-brand-cyan shrink-0">
+                  <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <p class="text-white font-heading font-bold text-sm">Fachadas em ACM & Letras-Caixa</p>
+                  <p class="text-slate-300 text-xs">Acabamento arquitetônico para lojas e empresas</p>
+                </div>
+              </div>
+              <span class="hidden sm:inline-block px-2.5 py-1 rounded-md bg-brand-orange/20 text-brand-orange text-xs font-bold border border-brand-orange/30">
+                Sob Medida
+              </span>
+            </div>
+          </div>
+
+          <!-- Detalhe geométrico decorativo -->
+          <div class="hidden sm:flex items-center gap-1.5 mt-3 justify-end text-xs text-slate-400">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-950 border border-slate-600"></span>
+            <span class="ml-1 font-medium">Fidelidade de Cores CMYK & Acabamento Premium</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. CATÁLOGO DE SOLUÇÕES (CARDS ORGANIZADOS POR CATEGORIA)
+       ===================================================================== -->
+  <section id="solucoes" class="py-20 lg:py-28 bg-brand-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Cabeçalho da Seção -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-cyan/10 text-brand-cyan font-bold text-xs uppercase tracking-wider mb-3">
+          Nossas Soluções
+        </span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-dark tracking-tight">
+          Comunicação Visual Completa para Posicionar sua Marca
+        </h2>
+        <p class="mt-4 text-slate-600 text-base sm:text-lg">
+          Do impacto visual da sua fachada aos materiais impressos do dia a dia comercial. Escolha a categoria e solicite sua cotação rápida.
+        </p>
+      </div>
+
+      <!-- Grid de 4 Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- CARD 1: Fachadas e Letreiros -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-8 shadow-soft hover:shadow-xl hover:border-brand-cyan/50 transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-brand-dark text-brand-cyan flex items-center justify-center shadow-md group-hover:bg-brand-cyan group-hover:text-white transition-colors">
+                <i data-lucide="store" class="w-7 h-7"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">
+                Alto Impacto
+              </span>
+            </div>
+            <h3 class="font-heading font-bold text-2xl text-brand-dark mb-3">
+              Fachadas e Letreiros
+            </h3>
+            <p class="text-slate-600 leading-relaxed mb-6">
+              Projetos comerciais de alto impacto, fachadas em ACM, letras-caixa, placas de identificação e sinalização interna e externa com estrutura reforçada.
+            </p>
+            <ul class="space-y-2 text-sm text-slate-700 mb-8">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0"></i>
+                <span>Revestimento em ACM e estruturas metálicas</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0"></i>
+                <span>Letras-caixa em PVC expandido, acrílico ou aço</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0"></i>
+                <span>Placas de sinalização corporativa e totens</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="https://wa.me/5547996555578?text=Ol%C3%A1%2C%20Mazzini!%20Gostaria%20de%20cotar%20um%20projeto%20de%20*Fachadas%20e%20Letreiros*%20para%20minha%20empresa." 
+             target="_blank" 
+             rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center gap-2.5 bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-semibold py-3.5 px-5 rounded-xl shadow-sm hover:shadow-md transition-all">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <span>Cotar este serviço no WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- CARD 2: Adesivos e Envelopamento -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-8 shadow-soft hover:shadow-xl hover:border-brand-cyan/50 transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-brand-dark text-brand-orange flex items-center justify-center shadow-md group-hover:bg-brand-orange group-hover:text-white transition-colors">
+                <i data-lucide="layers" class="w-7 h-7"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">
+                Personalização
+              </span>
+            </div>
+            <h3 class="font-heading font-bold text-2xl text-brand-dark mb-3">
+              Adesivos e Envelopamento
+            </h3>
+            <p class="text-slate-600 leading-relaxed mb-6">
+              Adesivos perfurados, recorte eletrônico de precisão, vitrines comerciais, sinalização de ambientes e adesivagem personalizada para empresas.
+            </p>
+            <ul class="space-y-2 text-sm text-slate-700 mb-8">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange shrink-0"></i>
+                <span>Adesivagem de vitrines e portas de vidro (jateado/perfurado)</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange shrink-0"></i>
+                <span>Recorte eletrônico de logotipos e horários comerciais</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange shrink-0"></i>
+                <span>Rótulos, etiquetas e adesivos promocionais</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="https://wa.me/5547996555578?text=Ol%C3%A1%2C%20Mazzini!%20Gostaria%20de%20cotar%20o%20servi%C3%A7o%20de%20*Adesivos%20e%20Envelopamento*." 
+             target="_blank" 
+             rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center gap-2.5 bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-semibold py-3.5 px-5 rounded-xl shadow-sm hover:shadow-md transition-all">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <span>Cotar este serviço no WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- CARD 3: Banners, Lonas e Faixas -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-8 shadow-soft hover:shadow-xl hover:border-brand-cyan/50 transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-brand-dark text-brand-cyan flex items-center justify-center shadow-md group-hover:bg-brand-cyan group-hover:text-white transition-colors">
+                <i data-lucide="flag" class="w-7 h-7"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">
+                Alta Visibilidade
+              </span>
+            </div>
+            <h3 class="font-heading font-bold text-2xl text-brand-dark mb-3">
+              Banners, Lonas e Faixas
+            </h3>
+            <p class="text-slate-600 leading-relaxed mb-6">
+              Impressão digital em alta resolução com acabamento reforçado (ilhós, bastão e solda) para eventos, promoções, obras e pontos de venda.
+            </p>
+            <ul class="space-y-2 text-sm text-slate-700 mb-8">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0"></i>
+                <span>Lonas frontlight de alta gramatura e resistência UV</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0"></i>
+                <span>Banners promocionais e faixas de inauguração</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-cyan shrink-0"></i>
+                <span>Acabamento com ilhós metálico ou bastão com ponteira</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="https://wa.me/5547996555578?text=Ol%C3%A1%2C%20Mazzini!%20Gostaria%20de%20cotar%20*Banners%2C%20Lonas%20ou%20Faixas*%20para%20meu%20neg%C3%B3cio." 
+             target="_blank" 
+             rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center gap-2.5 bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-semibold py-3.5 px-5 rounded-xl shadow-sm hover:shadow-md transition-all">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <span>Cotar este serviço no WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- CARD 4: Papelaria e Materiais Gráficos -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-7 sm:p-8 shadow-soft hover:shadow-xl hover:border-brand-cyan/50 transition-all duration-300 flex flex-col justify-between group">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-brand-dark text-brand-orange flex items-center justify-center shadow-md group-hover:bg-brand-orange group-hover:text-white transition-colors">
+                <i data-lucide="file-badge" class="w-7 h-7"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">
+                Identidade Corporativa
+              </span>
+            </div>
+            <h3 class="font-heading font-bold text-2xl text-brand-dark mb-3">
+              Papelaria e Materiais Gráficos
+            </h3>
+            <p class="text-slate-600 leading-relaxed mb-6">
+              Cartões de visita, panfletos, folders, tags, cardápios e kits personalizados para empresas que buscam profissionalismo em cada contato.
+            </p>
+            <ul class="space-y-2 text-sm text-slate-700 mb-8">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange shrink-0"></i>
+                <span>Cartões de visita com laminação fosca ou verniz localizado</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange shrink-0"></i>
+                <span>Panfletos, folders institucionais e cardápios resistentes</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-orange shrink-0"></i>
+                <span>Tags de produto, receituários e blocos personalizados</span>
+              </li>
+            </ul>
+          </div>
+
+          <a href="https://wa.me/5547996555578?text=Ol%C3%A1%2C%20Mazzini!%20Gostaria%20de%20cotar%20*Papelaria%20e%20Materiais%20Gr%C3%A1ficos*%20para%20minha%20empresa." 
+             target="_blank" 
+             rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center gap-2.5 bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-semibold py-3.5 px-5 rounded-xl shadow-sm hover:shadow-md transition-all">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <span>Cotar este serviço no WhatsApp</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. GALERIA / VITRINE DE PROJETOS (SEÇÃO VISUAL)
+       ===================================================================== -->
+  <section id="portfolio" class="py-20 lg:py-28 bg-white border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Cabeçalho da Galeria -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div class="max-w-2xl">
+          <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-orange/10 text-brand-orange font-bold text-xs uppercase tracking-wider mb-3">
+            Vitrine de Projetos
+          </span>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-dark tracking-tight">
+            Acabamento que Valoriza o Seu Ponto Comercial
+          </h2>
+          <p class="mt-3 text-slate-600 text-base sm:text-lg font-medium">
+            Cada projeto é produzido sob medida para a realidade do seu negócio.
+          </p>
+        </div>
+        <a href="https://wa.me/5547996555578?text=Ol%C3%A1%2C%20Mazzini!%20Vi%20o%20portf%C3%B3lio%20no%20site%20e%20quero%20fazer%20um%20projeto%20sob%20medida." 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 text-brand-cyan hover:text-brand-dark font-bold text-sm sm:text-base transition-colors shrink-0">
+          <span>Quero um projeto assim para minha empresa</span>
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </a>
+      </div>
+
+      <!-- Grid Moderno com 4 Espaços de Projetos -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Projeto 1: Fachada Comercial -->
+        <div class="group relative rounded-2xl overflow-hidden bg-brand-dark aspect-[4/5] shadow-md">
+          <img 
+            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" 
+            onerror="this.onerror=null;this.src='https://placehold.co/600x750/0F172A/FFFFFF?text=Fachada+Comercial';"
+            alt="Fachada Comercial com Letreiro" 
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/30 to-transparent"></div>
+          <div class="absolute top-4 left-4">
+            <span class="px-3 py-1 rounded-full bg-brand-cyan text-white text-xs font-bold shadow">
+              Fachada Comercial
+            </span>
+          </div>
+          <div class="absolute bottom-5 left-5 right-5">
+            <h3 class="font-heading font-bold text-white text-lg">Fachada em ACM & Letra-Caixa</h3>
+            <p class="text-slate-300 text-xs mt-1">Destaque visual diurno e noturno para lojas e comércios.</p>
+          </div>
+        </div>
+
+        <!-- Projeto 2: Vitrine Adesivada -->
+        <div class="group relative rounded-2xl overflow-hidden bg-brand-dark aspect-[4/5] shadow-md">
+          <img 
+            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" 
+            onerror="this.onerror=null;this.src='https://placehold.co/600x750/0284C7/FFFFFF?text=Vitrine+Adesivada';"
+            alt="Vitrine Comercial Adesivada" 
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/30 to-transparent"></div>
+          <div class="absolute top-4 left-4">
+            <span class="px-3 py-1 rounded-full bg-brand-orange text-white text-xs font-bold shadow">
+              Vitrine Adesivada
+            </span>
+          </div>
+          <div class="absolute bottom-5 left-5 right-5">
+            <h3 class="font-heading font-bold text-white text-lg">Adesivagem de Vitrines</h3>
+            <p class="text-slate-300 text-xs mt-1">Recorte eletrônico e impressão digital para atrair fluxo de rua.</p>
+          </div>
+        </div>
+
+        <!-- Projeto 3: Sinalização Interna -->
+        <div class="group relative rounded-2xl overflow-hidden bg-brand-dark aspect-[4/5] shadow-md">
+          <img 
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" 
+            onerror="this.onerror=null;this.src='https://placehold.co/600x750/0F172A/38BDF8?text=Sinalizacao+Interna';"
+            alt="Sinalização Interna Corporativa" 
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/30 to-transparent"></div>
+          <div class="absolute top-4 left-4">
+            <span class="px-3 py-1 rounded-full bg-brand-cyan text-white text-xs font-bold shadow">
+              Sinalização Interna
+            </span>
+          </div>
+          <div class="absolute bottom-5 left-5 right-5">
+            <h3 class="font-heading font-bold text-white text-lg">Ambientação & Placas</h3>
+            <p class="text-slate-300 text-xs mt-1">Recepção, salas comerciais e identificação setorizada.</p>
+          </div>
+        </div>
+
+        <!-- Projeto 4: Kit Gráfico Corporativo -->
+        <div class="group relative rounded-2xl overflow-hidden bg-brand-dark aspect-[4/5] shadow-md">
+          <img 
+            src="https://images.unsplash.com/photo-1586075010923-2dd4570fb338?auto=format&fit=crop&w=800&q=80" 
+            onerror="this.onerror=null;this.src='https://placehold.co/600x750/F97316/FFFFFF?text=Kit+Grafico+Corporativo';"
+            alt="Kit Gráfico e Papelaria Corporativa" 
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-90"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/30 to-transparent"></div>
+          <div class="absolute top-4 left-4">
+            <span class="px-3 py-1 rounded-full bg-brand-orange text-white text-xs font-bold shadow">
+              Kit Gráfico Corporativo
+            </span>
+          </div>
+          <div class="absolute bottom-5 left-5 right-5">
+            <h3 class="font-heading font-bold text-white text-lg">Papelaria & Impressos</h3>
+            <p class="text-slate-300 text-xs mt-1">Cartões, folders, tags e cardápios com corte preciso.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. DIFERENCIAIS DA MAZZINI COMUNICAÇÃO VISUAL
+       ===================================================================== -->
+  <section id="diferenciais" class="py-20 lg:py-28 bg-brand-dark text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-brand-cyan/10 rounded-full blur-3xl pointer-events-none"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="inline-block px-3.5 py-1.5 rounded-full bg-slate-800 text-brand-cyan font-bold text-xs uppercase tracking-wider mb-3 border border-slate-700">
+          Por que escolher a Mazzini?
+        </span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white tracking-tight">
+          Padrão Técnico e Compromisso com o Resultado da sua Marca
+        </h2>
+        <p class="mt-4 text-slate-300 text-base sm:text-lg">
+          Unimos tecnologia de impressão, materiais selecionados para o clima litorâneo e atendimento ágil em Barra Velha e região.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Diferencial 1 -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-brand-cyan/60 rounded-2xl p-7 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-brand-cyan/15 text-brand-cyan flex items-center justify-center mb-5">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-white mb-2.5">
+            Impressão e Acabamento de Alta Definição
+          </h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Materiais duráveis, resistentes ao clima litorâneo e com cores fiéis à identidade da sua marca.
+          </p>
+        </div>
+
+        <!-- Diferencial 2 -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-brand-orange/60 rounded-2xl p-7 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-brand-orange/15 text-brand-orange flex items-center justify-center mb-5">
+            <i data-lucide="compass" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-white mb-2.5">
+            Atendimento Consultivo e Próximo
+          </h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Orientação técnica na escolha do melhor material, espessura e formato ideal para o seu espaço comercial.
+          </p>
+        </div>
+
+        <!-- Diferencial 3 -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-brand-cyan/60 rounded-2xl p-7 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-brand-cyan/15 text-brand-cyan flex items-center justify-center mb-5">
+            <i data-lucide="package-check" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-white mb-2.5">
+            Solução Completa em um Só Lugar
+          </h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Da criação e fechamento da arte gráfica à produção e entrega final, sem dor de cabeça para você.
+          </p>
+        </div>
+
+        <!-- Diferencial 4 -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-brand-orange/60 rounded-2xl p-7 transition-all">
+          <div class="w-12 h-12 rounded-xl bg-brand-orange/15 text-brand-orange flex items-center justify-center mb-5">
+            <i data-lucide="zap" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-heading font-bold text-lg text-white mb-2.5">
+            Agilidade Local
+          </h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Atendimento rápido em Barra Velha e Litoral Norte, inclusive aos sábados pela manhã para facilitar sua rotina.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. COMO FUNCIONA O PEDIDO (3 PASSOS)
+       ===================================================================== -->
+  <section id="como-funciona" class="py-20 lg:py-28 bg-brand-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="inline-block px-3.5 py-1.5 rounded-full bg-brand-cyan/10 text-brand-cyan font-bold text-xs uppercase tracking-wider mb-3">
+          Processo Simplificado
+        </span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-dark tracking-tight">
+          Como Funciona o Seu Pedido
+        </h2>
+        <p class="mt-4 text-slate-600 text-base sm:text-lg">
+          Orçamento sem burocracia diretamente pelo WhatsApp. Veja como é simples tirar seu projeto do papel:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+        <!-- Linha conectora no Desktop -->
+        <div class="hidden md:block absolute top-14 left-[18%] right-[18%] h-0.5 bg-gradient-to-r from-brand-cyan via-brand-orange to-brand-whatsapp opacity-30"></div>
+
+        <!-- Passo 1 -->
+        <div class="relative bg-white rounded-2xl border border-slate-200 p-8 shadow-soft text-center">
+          <div class="w-14 h-14 rounded-2xl bg-brand-dark text-white font-heading font-extrabold text-xl flex items-center justify-center mx-auto mb-6 shadow-md ring-8 ring-brand-light">
+            1
+          </div>
+          <h3 class="font-heading font-bold text-xl text-brand-dark mb-3">
+            Envie sua Ideia no WhatsApp
+          </h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Envie sua ideia, fotos do local, medidas aproximadas ou sua logo pelo WhatsApp para entendermos sua necessidade.
+          </p>
+        </div>
+
+        <!-- Passo 2 -->
+        <div class="relative bg-white rounded-2xl border border-slate-200 p-8 shadow-soft text-center">
+          <div class="w-14 h-14 rounded-2xl bg-brand-cyan text-white font-heading font-extrabold text-xl flex items-center justify-center mx-auto mb-6 shadow-md ring-8 ring-brand-light">
+            2
+          </div>
+          <h3 class="font-heading font-bold text-xl text-brand-dark mb-3">
+            Receba a Proposta Sob Medida
+          </h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Receba a proposta detalhada com sugestão técnica de material, acabamento e orçamento claro sem compromisso.
+          </p>
+        </div>
+
+        <!-- Passo 3 -->
+        <div class="relative bg-white rounded-2xl border border-slate-200 p-8 shadow-soft text-center">
+          <div class="w-14 h-14 rounded-2xl bg-brand-orange text-white font-heading font-extrabold text-xl flex items-center justify-center mx-auto mb-6 shadow-md ring-8 ring-brand-light">
+            3
+          </div>
+          <h3 class="font-heading font-bold text-xl text-brand-dark mb-3">
+            Produção Ágil e Entrega
+          </h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Aprovou a arte? Produzimos com agilidade e rigor de qualidade, entregando pronto para destacar seu negócio.
+          </p>
+        </div>
+      </div>
+
+      <!-- CTA Intermediário -->
+      <div class="mt-12 text-center">
+        <a href="https://wa.me/5547996555578?text=Ol%C3%A1%2C%20Mazzini!%20Gostaria%20de%20enviar%20minha%20ideia%20e%20medidas%20para%20um%20or%C3%A7amento." 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="inline-flex items-center justify-center gap-3 bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-bold text-base px-8 py-4 rounded-xl shadow-glow-green transition-all transform hover:-translate-y-0.5">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          <span>Iniciar Meu Orçamento Agora</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. FAQ (PERGUNTAS FREQUENTES EM ACCORDION)
+       ===================================================================== -->
+  <section id="faq" class="py-20 lg:py-24 bg-white border-t border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center mb-14">
+        <span class="inline-block px-3.5 py-1.5 rounded-full bg-slate-100 text-brand-dark font-bold text-xs uppercase tracking-wider mb-3">
+          Dúvidas Frequentes
+        </span>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-brand-dark tracking-tight">
+          Perguntas Frequentes
+        </h2>
+        <p class="mt-3 text-slate-600 text-base">
+          Respostas rápidas sobre criação de arte, prazos, quantidades e área de atendimento.
+        </p>
+      </div>
+
+      <div class="space-y-4" id="faq-container">
+        
+        <!-- Pergunta 1 -->
+        <div class="accordion-item active border border-slate-200 rounded-2xl bg-brand-light/60 overflow-hidden">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 text-left font-heading font-bold text-base sm:text-lg text-brand-dark hover:text-brand-cyan transition-colors">
+            <span>Vocês criam a arte caso eu ainda não tenha o arquivo pronto?</span>
+            <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-brand-cyan shrink-0 transition-transform duration-300"></i>
+          </button>
+          <div class="accordion-content px-6">
+            <p class="pb-6 text-slate-600 text-sm sm:text-base leading-relaxed">
+              Sim! Nossa equipe desenvolve o layout completo para sua fachada, adesivo, banner ou papelaria de acordo com a identidade da sua empresa. Se você já possuir o arquivo pronto, também fazemos a conferência técnica gratuita antes da impressão.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pergunta 2 -->
+        <div class="accordion-item border border-slate-200 rounded-2xl bg-brand-light/60 overflow-hidden">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 text-left font-heading font-bold text-base sm:text-lg text-brand-dark hover:text-brand-cyan transition-colors">
+            <span>Vocês atendem quais cidades além de Barra Velha?</span>
+            <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-brand-cyan shrink-0 transition-transform duration-300"></i>
+          </button>
+          <div class="accordion-content px-6">
+            <p class="pb-6 text-slate-600 text-sm sm:text-base leading-relaxed">
+              Atendemos toda a cidade de Barra Velha e municípios vizinhos do Litoral Norte de Santa Catarina, como Balneário Piçarras, Penha, São João do Itaperiú, Itajuba e região. Entre em contato pelo WhatsApp para consultar disponibilidade de entrega ou instalação no seu endereço.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pergunta 3 -->
+        <div class="accordion-item border border-slate-200 rounded-2xl bg-brand-light/60 overflow-hidden">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 text-left font-heading font-bold text-base sm:text-lg text-brand-dark hover:text-brand-cyan transition-colors">
+            <span>Qual o prazo médio de produção para banners, adesivos e fachadas?</span>
+            <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-brand-cyan shrink-0 transition-transform duration-300"></i>
+          </button>
+          <div class="accordion-content px-6">
+            <p class="pb-6 text-slate-600 text-sm sm:text-base leading-relaxed">
+              Banners, lonas e adesivos simples costumam ter produção super ágil (de 1 a 3 dias úteis após aprovação da arte). Materiais gráficos e projetos estruturados como fachadas em ACM e letras-caixa possuem cronograma personalizado informado já na proposta comercial.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pergunta 4 -->
+        <div class="accordion-item border border-slate-200 rounded-2xl bg-brand-light/60 overflow-hidden">
+          <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 text-left font-heading font-bold text-base sm:text-lg text-brand-dark hover:text-brand-cyan transition-colors">
+            <span>Fazem pedidos tanto em pequena quanto em grande quantidade?</span>
+            <i data-lucide="chevron-down" class="accordion-icon w-5 h-5 text-brand-cyan shrink-0 transition-transform duration-300"></i>
+          </button>
+          <div class="accordion-content px-6">
+            <p class="pb-6 text-slate-600 text-sm sm:text-base leading-relaxed">
+              Com certeza. Atendemos desde demandas pontuais — como um único banner promocional, adesivo de vitrine ou pequeno lote de cartões — até grandes tiragens corporativas, redes de lojas e sinalização completa de empresas.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. RODAPÉ E CTA FINAL
+       ===================================================================== -->
+  <footer class="bg-brand-dark text-white pt-20 pb-12 relative overflow-hidden">
+    <!-- Detalhe superior colorido CMYK -->
+    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-cyan via-sky-400 to-brand-orange"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Bloco CTA Final de Conversão -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-8 sm:p-12 lg:p-14 text-center max-w-4xl mx-auto mb-16 shadow-2xl relative overflow-hidden">
+        <div class="absolute -right-16 -bottom-16 w-64 h-64 bg-brand-cyan/10 rounded-full blur-2xl pointer-events-none"></div>
+        
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-orange/15 text-brand-orange text-xs font-bold uppercase tracking-wider mb-4">
+          Orçamento Rápido e Sem Compromisso
+        </span>
+        
+        <h2 class="font-heading font-extrabold text-2xl sm:text-4xl text-white tracking-tight leading-tight max-w-2xl mx-auto">
+          Pronto para renovar a imagem da sua empresa? Fale direto com nossa equipe.
+        </h2>
+        
+        <p class="mt-4 text-slate-300 text-base sm:text-lg max-w-xl mx-auto">
+          Clique no botão abaixo para conversar pelo WhatsApp e receber seu orçamento personalizado.
+        </p>
+
+        <div class="mt-8 flex flex-col items-center justify-center gap-3">
+          <a href="https://wa.me/5547996555578?text=Ol%C3%A1%2C%20equipe%20Mazzini!%20Quero%20renovar%20a%20comunica%C3%A7%C3%A3o%20visual%20da%20minha%20empresa%20e%20solicitar%20um%20or%C3%A7amento." 
+             target="_blank" 
+             rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-3 bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-extrabold text-lg sm:text-xl px-8 sm:px-10 py-4 sm:py-5 rounded-2xl shadow-glow-green transition-all duration-200 transform hover:-translate-y-1">
+            <i data-lucide="message-circle" class="w-6 h-6"></i>
+            <span>Chamar no WhatsApp: (47) 99655-5578</span>
+          </a>
+          <span class="text-xs text-slate-400">Resposta rápida em horário comercial</span>
+        </div>
+      </div>
+
+      <!-- Informações Institucionais do Rodapé -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-slate-800">
+        
+        <!-- Marca -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="6" width="14" height="14" rx="3" fill="#0284C7"/>
+                <rect x="14" y="12" width="14" height="14" rx="3" fill="#F97316"/>
+                <path d="M14 12H18V20H14V12Z" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div>
+              <span class="font-heading font-extrabold text-lg text-white block leading-none">MAZZINI</span>
+              <span class="text-[10px] uppercase tracking-[0.18em] text-brand-cyan">Comunicação Visual</span>
+            </div>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Especialistas em fachadas comerciais, letreiros, adesivos, banners e materiais gráficos de alta definição para empresas que buscam destaque profissional.
+          </p>
+        </div>
+
+        <!-- Região de Atendimento -->
+        <div class="space-y-3">
+          <h4 class="font-heading font-bold text-white text-base flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-brand-cyan"></i>
+            <span>Região de Atendimento</span>
+          </h4>
+          <p class="text-slate-300 text-sm font-medium">
+            Barra Velha - SC e Litoral Norte
+          </p>
+          <p class="text-slate-400 text-xs leading-relaxed">
+            Atendimento comercial para lojas, indústrias, escritórios, clínicas, restaurantes e prestadores de serviço da região.
+          </p>
+        </div>
+
+        <!-- Horário de Funcionamento e Contato -->
+        <div class="space-y-3">
+          <h4 class="font-heading font-bold text-white text-base flex items-center gap-2">
+            <i data-lucide="clock" class="w-4 h-4 text-brand-orange"></i>
+            <span>Horário de Funcionamento</span>
+          </h4>
+          <ul class="text-sm text-slate-300 space-y-1.5">
+            <li>Segunda a Sexta: <span class="text-white font-semibold">das 8h às 18h</span></li>
+            <li>Sábado: <span class="text-white font-semibold">das 8h às 12h</span></li>
+          </ul>
+          <div class="pt-1">
+            <a href="https://wa.me/5547996555578" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-brand-cyan hover:text-white text-sm font-semibold transition-colors">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+              <span>(47) 99655-5578</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© <span id="current-year"></span> Mazzini Comunicação Visual. Todos os direitos reservados.</p>
+        <p>Barra Velha • Santa Catarina</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       BOTÃO FLUTUANTE DO WHATSAPP (CANTO INFERIOR DIREITO)
+       ===================================================================== -->
+  <a href="https://wa.me/5547996555578?text=Ol%C3%A1%2C%20Mazzini%20Comunica%C3%A7%C3%A3o%20Visual!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento."
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Falar com a Mazzini Comunicação Visual no WhatsApp"
+     class="whatsapp-pulse fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50 flex items-center gap-3 bg-brand-whatsapp hover:bg-brand-whatsappHover text-white font-bold px-4 py-3.5 sm:px-5 sm:py-4 rounded-full shadow-2xl transition-transform duration-200 hover:scale-105">
+    <i data-lucide="message-circle" class="w-6 h-6 fill-current"></i>
+    <span class="hidden sm:inline text-sm">Orçamento WhatsApp</span>
+  </a>
+
+  <!-- =====================================================================
+       SCRIPTS DE INTERATIVIDADE (ÍCONES, MENU MOBILE E ACCORDION FAQ)
+       ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Inicializa os ícones Lucide
+      lucide.createIcons();
+
+      // Atualiza o ano atual no rodapé
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Controle do Menu Mobile
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+          });
+        });
+      }
+
+      // Controle do Accordion do FAQ
+      const accordionTriggers = document.querySelectorAll('.accordion-trigger');
+      accordionTriggers.forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const currentItem = trigger.parentElement;
+          const isActive = currentItem.classList.contains('active');
+
+          // Fecha outros itens abertos para manter organização limpa
+          document.querySelectorAll('.accordion-item').forEach(item => {
+            item.classList.remove('active');
+          });
+
+          if (!isActive) {
+            currentItem.classList.add('active');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
